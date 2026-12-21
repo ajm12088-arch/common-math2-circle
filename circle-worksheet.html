@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="고등학교 공통수학2에서 원의 방정식을 좌표평면에 그리고 탐구하는 수업 자료">
+<title>원의 방정식 HWPX 학습지 | 공통수학2</title>
+<style>
+:root{color-scheme:light;--ink:#17263c;--muted:#465a72;--blue:#224eba;--blue-dark:#173a94;--line:#d3deed;--paper:#f2f6fc;--orange:#a3421e;--green:#116348}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ba481d;outline-offset:3px}[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,72rem);margin-inline:auto}.masthead{color:white;background:#162f62;border-bottom:5px solid #80a8ff}.masthead .wrap{padding-block:clamp(1.6rem,4.8vw,3.7rem)}.course{margin:0 0 .45rem;color:#bed3ff;font-weight:700;letter-spacing:.02em}.masthead h1{margin:0;font-size:clamp(2.25rem,6vw,4.15rem);line-height:1.13;letter-spacing:-.065em}.masthead p:last-child{color:#e0eaff;margin:.8rem 0 0;font-size:clamp(1rem,2vw,1.17rem)}
+main{padding-block:1.5rem 2.8rem}h2,h3{margin:0;line-height:1.25;letter-spacing:-.035em}h2{font-size:clamp(1.35rem,3vw,1.85rem)}h3{font-size:1.1rem}.intro{margin:.4rem 0 1rem;color:var(--muted)}.lab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}.card{border:1px solid var(--line);border-radius:1rem;background:white;box-shadow:0 5px 18px #15386a09}.plot{margin:0;overflow:hidden}.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;border-bottom:1px solid var(--line);padding:.75rem 1rem;font-size:.92rem;font-weight:700}.legend span{display:inline-flex;align-items:center;gap:.4rem}.legend i{width:.7rem;height:.7rem;border-radius:50%;background:currentColor}.blue{color:var(--blue)}.orange{color:var(--orange)}svg{display:block;width:100%;height:auto;background:#fbfdff;user-select:none}svg .grid{stroke:#dce6f3;stroke-width:1}svg .axis{stroke:#526b8b;stroke-width:1.5}svg .tick{fill:#425978;font-size:13px}svg .point-label{font-size:19px;font-weight:800;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.drag{cursor:grab;touch-action:none}.drag:active{cursor:grabbing}figcaption{font-size:.92rem;color:var(--muted);padding:.7rem 1rem;border-top:1px solid var(--line)}
+.panel{padding:1rem}.control{margin:.65rem 0}.control label{display:flex;justify-content:space-between;gap:1rem;font-weight:700}output,.numbers dd{font-variant-numeric:tabular-nums}input[type=range]{display:block;width:100%;margin:.35rem 0;accent-color:var(--blue)}.group{display:flex;flex-wrap:wrap;gap:.4rem}.group button{background:white;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;padding:.43rem .7rem}.group button:hover{background:#edf4ff}.group button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}.group button[aria-pressed="true"]:hover{background:var(--blue-dark)}.mode{border:0;padding:0;margin:1rem 0 .5rem}.mode legend{font-weight:700;margin-bottom:.4rem}.point-controls{min-height:4.15rem}.formula{background:#eaf1ff;border-left:4px solid var(--blue);border-radius:.55rem;padding:.65rem .75rem;margin:.8rem 0 .65rem;color:#163578}.formula span{display:block;font-size:.86rem;font-weight:700}.formula strong{display:block;font-size:clamp(1.19rem,3vw,1.55rem);line-height:1.4;overflow-wrap:anywhere}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:0}.numbers div{background:#f1f5fc;border-radius:.45rem;padding:.4rem .6rem}.numbers dt{font-size:.86rem;color:var(--muted)}.numbers dd{font-weight:700;margin:0}.status{margin:.6rem 0 0;color:var(--muted);font-size:.93rem;min-height:1.5em}.status[data-position=on]{color:var(--green)}
+.below{margin-top:1.7rem}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.8rem}.steps article,.note,.quiz{padding:1rem}.steps p,.note p{margin:.45rem 0 0;color:var(--muted)}.summary{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:.85rem}.note{background:#e8f0ff}.note strong{color:#173d96}.note .math{font-size:1.16rem;margin:.7rem 0}.quiz fieldset{border:0;padding:0;margin:.8rem 0 0;min-width:0}.quiz legend{margin-bottom:.45rem;font-weight:700}.feedback{margin:.5rem 0 0;min-height:1.6em;color:var(--muted)}.feedback[data-correct=true]{color:var(--green);font-weight:700}.feedback[data-correct=false]{color:var(--orange)}details{margin-top:1.25rem;color:var(--muted)}summary{cursor:pointer;color:var(--blue-dark);font-weight:700}details p{margin:.4rem 0 0}footer{border-top:1px solid var(--line);padding:1rem 0 1.6rem;color:var(--muted);font-size:.92rem}
+@media(max-width:790px){.lab,.summary{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:.55rem}.wrap{width:min(100% - 1.3rem,72rem)}}
+
+.version-links{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.version-links a{display:inline-block;border:1px solid #aec0e2;border-radius:.55rem;padding:.38rem .72rem;color:#173a94;background:white;font-weight:700;text-decoration:none}
+.version-links a:hover{background:#e8f0ff}
+.version-links a[aria-current=page]{background:#e1eaff;border-color:#224eba}
+.version-links a:focus-visible,.export-button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ba481d;outline-offset:3px}
+.exports{margin:1rem 0;padding:clamp(1rem,3vw,1.5rem);border-top:4px solid #224eba}
+.exports p{margin:.45rem 0 .85rem;color:#465a72}
+.export-button{display:inline-block;background:#224eba;color:#fff;border:1px solid #224eba;border-radius:.55rem;padding:.58rem .85rem;font-weight:700}
+.export-button:hover{background:#173a94}
+.export-button:disabled{opacity:.7;cursor:progress}
+.student{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0 0 1rem}
+.exports label{display:block;font-weight:700}
+.exports label span{font-size:.88rem;color:#465a72;font-weight:400}
+.exports textarea,.exports input{font:inherit;display:block;width:100%;margin:.25rem 0 .85rem;padding:.55rem .65rem;border:1px solid #aebed4;border-radius:.5rem;color:#17263c;background:#fbfdff}
+.exports textarea{resize:vertical;min-height:5.2rem}
+.exports .export-status{min-height:1.5em;margin:.35rem 0;color:#173a94}
+.exports .export-note{font-size:.91rem;margin:.25rem 0 0}
+@media(max-width:420px){.student{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <p class="course">고1 공통수학2 · 도형의 방정식</p>
+  <h1>원의 방정식</h1>
+  <p>중심과 반지름을 바꾸면, 원을 나타내는 식은 어떻게 달라질까요?</p>
+</div></header>
+<main class="wrap">
+<nav class="version-links" aria-label="수업 자료 버전"><a href="circle-worksheet.html" aria-current="page">인쇄용 HWPX 학습지</a> <a href="circle-report.html">작성용 PDF 보고서</a></nav>
+<section class="card exports" aria-labelledby="worksheet-title">
+  <h2 id="worksheet-title">탐구 학습지 출력</h2>
+  <p>한글에서 편집하고 인쇄할 수 있는 A4 학습지입니다. 그래프로 탐구한 결과를 학습지에 기록하세요.</p>
+  <button class="export-button" id="save-worksheet" type="button">HWPX 학습지 내려받기</button>
+</section>
+<!-- HWPX package template from https://github.com/imsebeom/hwpx-skills
+MIT License
+
+Copyright (c) 2026 imsebeom
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<script id="worksheet-bytes" type="application/octet-stream">UEsDBBQAAAAAACZ1lV2C8EFHEwAAABMAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi9od3AremlwUEsDBBQAAAAAACZ1lV3rvk+4JgEAACYBAAALAAAAdmVyc2lvbi54bWw8P3htbCB2ZXJzaW9uPScxLjAnIGVuY29kaW5nPSdVVEYtOCc/Pgo8aHY6SENGVmVyc2lvbiB4bWxuczpodj0iaHR0cDovL3d3dy5oYW5jb20uY28ua3IvaHdwbWwvMjAxMS92ZXJzaW9uIiB0YWdldEFwcGxpY2F0aW9uPSJXT1JEUFJPQ0VTU09SIiBtYWpvcj0iNSIgbWlub3I9IjEiIG1pY3JvPSIxIiBidWlsZE51bWJlcj0iMCIgb3M9IjEiIHhtbFZlcnNpb249IjEuNSIgYXBwbGljYXRpb249IkhhbmNvbSBPZmZpY2UgSGFuZ3VsIiBhcHBWZXJzaW9uPSIxMywgMCwgMCwgMTQwOCBXSU4zMkxFV2luZG93c18xMCIvPgpQSwMEFAAAAAgAJnWVXUW7TUTDAAAACwEAAAwAAABzZXR0aW5ncy54bWx1jz1rAzEQRPv7FULNVTndpQhhsc6YhJB0Jh+kXmTZEjntCmmdy8+PDCncpBx4M7zZbH/Sor59qZHJ9tMw9sqT40Okk+0/3p9u7vvt3G0CwvPnfpfzEh1KY9+8SGNUq1OFgFYHkQzGrOs6BGwTaXA8fBUT1pwWcztOk8Gc9V/DMR3jyepzIWCssQJh8hXEAWdPB3bn5Engmoamp+dOqYvOAxYve67xYqOWWOXl8dUfrR61yljwKnG1errTpv0w/x2Zu19QSwMEFAAAAAgAJnWVXZca8gYHAQAA4QEAABYAAABNRVRBLUlORi9jb250YWluZXIueG1shZDNTsMwEITvfQorlxxQ7IYTspJUFaISB1AP4QEsZ9NYjX9kb354exyCguiB3qzxfjOzWxxm3ZMRfFDWlGlO9ykBI22jzKVMP+pT9pQeql1hZculNSiUAU8iYwKPWpkM3nArggrcCA2Bo+TWgWmsHDQY5OvohiY/bOci2yE6ztg0TbQTMVRTaenVsyA70II97vOcxcGk2hHy3cBbi63qISzKjUbaoe8zJ7Ark+cYF8MDk+uDLi5EQ6NEhp8OykQ41yspMG7NusnphZRXcYGH2C9hd/zPHkYFEzv7sYYZKc741x6jylwfV77r9fZSH7PX9xPbbkR980/b+PnbsWA3Z1mFzarafQFQSwMEFAAAAAgAJnWVXX8soklqAAAAdgAAABUAAABNRVRBLUlORi9tYW5pZmVzdC54bWw1jMEKgzAQBe9+RfCSk229lcXozS9oPyAkqwSat8WN0s9vQLwOMzNMv/wxB2+aBM72t4c1jCAxYXX2/Zq7p53GZpC4UPZIC2sxNYFSRa7dN5B4TUrwmZVKIPkyooQ9Mwqd6lVS/bf3sfkDUEsDBBQAAAAIACZ1lV0nlsLdCQEAAGMDAAAWAAAATUVUQS1JTkYvY29udGFpbmVyLnJkZrWTy26DMBBFf8Vy1niASlVBgSyKUJdVHx/gmimggI08poS/rxOySRRVSpsu/Zhzj6/k9WbXd+wLLbVGZzwSIWeolalaXWf8/a0MHjgjJ3UlO6Mx4zMSZ5t8bavP9KUomR/XlPpVxhvnhhRgmiYx3Qlja4iSJIEwhjgO/I2AZu3kLtC04gugQFK2HZzPZvu1/DCjy7g/1RSmjaRnad0xwu+cRDTSa/ZCGbG10ExD30EcRvfQo5MwbOsVPyAtkhmt8uaPRjvUjqBBWaEVHsshX8OZyI9mlxjLgJsHPAu8RvbpwCvbDq92+ue2CNU+MfxbXyeUmzT2uhB/W9kNDAqjxt6/7nI8HH9I/g1QSwMEFAAAAAgAJnWVXXyuFelyAgAATwcAABQAAABDb250ZW50cy9jb250ZW50LmhwZp2Vv2/UMBTH9/4VVpabLr7rACjqXYcixMJG/wDXfrmYS2xjO01vQ0JICBi6VBShVkgMCImBpf8UTf8HXi6Xy6m9ItMlUZ6/n/fTdvb2T4qcHIN1UqvJYByPBgQU10Kq2WRw+PLZ8Mlgf7qzp02aGMbnbAYECeWSjE2izHuTUFpVVZwxpIqY63huaVaZIqe7o/GYMmOijjBBhGGWzSwzWc+NRwHkoy2kC4rogHssf03xIIprC2skC0IyYKJHwpLLpPPaLtZYEUQVzHmwQ4Pz6tuY3o86nkHBVhFN2jGib4UpbR5rO6OCU8ihAOUdHcdj2mn1Lf9SmHQJ7I5Gjymu9kqNb54x64PG2svXpVSmVNI3tiAPzytziPoD1HcuwJRH/0zXdUquVSpnk6i0KtHMSZcoVoBLPMeSQQnNy6YZyaY6wYMUrY9VFBFM93UJQylQKVMJtjFKgc/pDiHL41WAZ4J51hhWJi99DtP662l9cU6uf/+sv53VHy/IzdvTP1e/yM3Zl/rDVf3jzR7txT2cMzUrcf7TuW4Fa0OvaWKSppxJxC0w3GgRwQo8ZjmJ6vfnGILgq/78jtSXp9ffP0V0O+3Ko1d4ijZoDyf+PrUAx6007aELInLcz44dw9HigQkeNOWBeIqPwJAv8BLESf0PIsKlc1hU2oqt6nZcm/uhpZmSKTi/4VB6KJbbqLlZAIeXWcBTeND6dLQ1x7g1I1KAkGzoFwaj462cS86aAdBmkW7zuboWR3e8dgsP9us9/l5c57f7DnS36s5GM5bunZEKboVD9xhxGaRrUI6q5tZYgLuT3Ya8r/0O0MZfhWs/Vn/G6c5fUEsDBBQAAAAIACZ1lV2/Cb6B5wwAAAzKAAATAAAAQ29udGVudHMvaGVhZGVyLnhtbO1dTW/jxhm+51cQzGHTw1oi9WUJ8QayLK+1kaWFJXezl12MqJHImOQw5GgdpyiQIi0QoIf2sAGCNocGLdpNEKCLtodF0f6hyvsfOh+kRNK0RHPXa8mazcHicN6Z553345khZ5gPP/rcMqVn0PUMZO/cUbbydyRoa2ho2OOdO8f9/bvbdz66996Hul7TIRhKpLbt1XSwI+sYO7Vc7vT0dEsHRMLa0tDWiZvTTx3LzKl5RckBx5EDCSeVhANcMHaBo8/llHwKyXKCpJeqRw9qmKg+k9JSSWnIhTMRPZUIHb65SDpwuuFh5J7NxKxUUhbwMHTvOmA8x+iMLhf1NB1awO/RGQUyw/lQOBPX3ELuODfUctCEFrSxl1O2lFxQF8XaN4bOiAmo+XwlR+7OayLyV9OBi1OZdV59psqpM7ENTMtStXBw6hyT+g1SP2gCOpPBQrheUFND9sgY78gT164h4BlezQYW9GpYIypDe4i0CR2MWrh2jQSRPAspWdkqyRLxsoZNNFbke+9JEo2mARwbdmdiSdRM9IY0QgjbCPML0vbst2No7C8emPzeZxOAedtyLmjPhaM28RZ6yQtGyMYjoEFPMjC0WO8Vmd+OVpBMQGJdPqh37h+3KQwbs9rqrPa8vmQMd2SiHZXbkV9/8+L8X19Pv/9p+rvfnv/xS4LwzCHF/f6+LBle0xrA4RAygXlLvC1asWWPEGnIMsyzPpPbb9T7T+93+wethiydQmOsExRlor+LHORyjYuyREYZu8TFGRAPu+gE/hy4xmxIJOBaPXxm8sEzISbBMEKuxS4tY2gaNr/1+YHfhz+MPrycr+sl2isXtX/5/PVX39xS7WcFVOkF7tOu91sd4T3CezJ5D0k+D+rCe4T3ZPKeB/WH9U6z1xQOJBwokwMR4M0j4T3CezJ5T+/x4W5XzJyF+2Rzn+OeyD3CeZY7T6TImy/0B8gdQnffMM3QUl+NLPXnVYKxxLoL4R7XRgdDdMp+atAmuNsMa6fbIROqgQvBSQOaZg/SJ2wY8pv5mJN6JvB03xJcsOEiMkbcbQ2vgSa0ZXqVi0oOgHbSyyxtwhHeZcpFxE+NIdZJ9S1FsixqPBMR6ffz7F+8DZfa400bwch50yYGCGNkvWkrQwOMkQ1Mv4Vet93aS90Ec7G5syxwIVW4kHChy5rQaiPiJ7vuxNOjOVirnRo2K2fJvMHbsJENZUkHWNP9kver7B/JqqZD3zXkY7kyoYNE140VhpImfXz8kKR4SFL85Y9Iea2AffUgc1OFJQw/x43oILA4iGo18eA+Sdk9h3FXnhV8DF2bvl5hkXNmHQL3ZBYrM6ytvSM4Sp4NkBtktOzxhD8ONgkJcQ4ihZ8C9utT4AAbepxyENap5yustwHiUgSHGych6smU0eatU6WC9unvoAf6O9QHvQx6yedD/eTzs54u+plHBoWMw6y3eV/zniL9zHsJ9THr4WJUQrP3xTvSBY1GHsTXpsrEJm5B5xCRqCbuFgrQxUFN5izGCUQTHEjxJhYLkerxTuPNsswfQRU02cjT/4iebGg+ocMWXDxmF1Ha4bF2SfQpqxl9b91jRfSJ6Fu96FPn0VcVwSeCTwTfOwy+wkoGn5h3iuDbgOArrmTw3Sbmu1uadUZ/+n3Rn/Ou6JXfE/0ZdER/837ILxGDtzUGS6G1XzkehGqzUtwtiSAUDCii71qirxyKPkVQoIg+EX3XF32hguDVxPyVBQaDpDcWhcgbC1YpeGEBJhj1waANRzh8fcTDOQwkIqnEJJXUkuqyPmfrPqZpRKO5ovbEGkCXREhISyWi5axGgNfD7EBB/J0ifd94QI+t+PfZq/lnkK9EgWmMiaO2m/t95n8t28OP+EsuX+MW8T7eOX/7VR9+OvG3ANAs2GU25dsIHjaPGs1OP3yDzFxIRQJ1H7kWIJd7rfstUoPb189zRbVarJYrarVEb0DtBAxM/nL0ibLFBinQIa1m6g1oxs8OPO09brfru+1meh3VbDoWVt96hZ9l0qy4TtYrZtOxtPLW++BJKZtq5TUy3wdPytmUrNyAko3WUaPd3Ht6BTsSynhSyaTg9g0qmMmaVNXtTKpWb85hH9QPu2mdNZea1/M3oNBR97Deedo7rLfbae0VnQPO5jOhydF8FjSfGVG9k+aAaj4yPeLVglkgm2X5ePJsJyNR3p+L02UV3Y4VbEqkk3IbOH103w1mVhPHcaHn0VodBsnjzVBt/O1VdGj2DDL3bfePYjMwZgtJR67xBekKEAs9OO71W/uP2QlJbGi0aLfea7ZbFyfZ9MgsneSFZ9nGMFDEt/jFTVB0v1kPYkxF2UWbLkkekSXmjvxxs/nw6aPu0Z6/L62D7NDd3aNm/WP/NnEMdNp1HbKKYd2dQOg8MrDeIcrOCuio8PGgxzh3aYu7cIRcPrp0DfHIBY7fcBwo9cSevxaEdc8AdtNfHfMrMtwX1HNq3ik9/BrdV+XUNOBBifx14WcTw4XDu+ycKl99X/GQbLhpDtQC7tiwo+V8O5dhYxJI0jNgTuhzWr43gx7PJVH+6OFxh+TqXJIc3XQXSKWTYFvsriZC/PbZ1SRsYtu0EixIk0aGbSoklg9Mi6N5xG9eKS/ugDTPrRq39BCOwMTEwkorY6ULFmGl8Tidb6JNetrlPyCYLZv55Wy97V/3kRO62mW7PYOkbkONVyUJlySgQ6ZzdK2em3HDJWyhCLa4AluE7gqymAG93jSklFIKbWQmWiG+KKQV2khD3R7KUKOUoYQpQ10zzuge91klQRu3jjZENloP2lCFoTaCNgobQRsXtrkK2lgr2hDZaE1ooygMtRG0UdwI2lAFbaw1bYhnH2tCG2VhqI2gjdJG0EZB0MZa04aYxK4JbWwLQ20EbZQ3gjaKgjbWmjZKIhutB20oeWGpjeCNykbwxoUz94I31oo3xMOPdeEN8RpqM3hjeyN4oyx4Y615oyKy0ZrwhniguBm8URXHNsQhv9UmjQ3NQ6X1YgxhpQ1gC3pEXtCFWGK8I7YoKCIPpcxDhRtjC7WsCiu9RSvdIrZYvTPh/MMuK0gVYmUhVharlIXEymIdrHSLuGIFD4MLshBk8Y7TEH1fe+VMVFgqs2FvL96JqdRiBlOVV8JUt4g2YofBVbHEEKyxcaxx9TxUWYk8tGmUcXU7KctJRhDGlQijKAhDEMYKEwb/P+WsYi4SnBH/xEvaxZqgjXDpWtJGSdCGoI0Vpo3VzUWCNuJn9dM+OBK0ES5dS9pYdAz8Zmgj9X6pa0qSdHTGJJ3rCSky7TGQ7TcN8Ktz4tVdU2wbWyf+rIrzDuvBnor4gsqGcOeio/CCO+P+k5Y7q4I7BXcGd8THSTaLPFVhqQ0hz0XfAxDkGfeftORZEeQpyDO4Iz4IuVHcqYiPHm0Id4pvIgjSWG3SWNE8tH3tr4/ERxHehp2U69+Gfqu/ixAqQA7NyNDzb5ByD5+Z0JMMDK2GTVpWC3KYaNhtxjOUBPjg1Y/qskSzz448ffn89Vff/O/VlySj2eMOK+sg1wImzZe0xxArkdQTvqYm7tHm50UmsMetPfqIpkjGykTayT5pLKpdBJSSCOqfr6Y/vQoh2kXDsxgeZTkeJQMeNQnP/15+d/6H55ISQtSdYOqVtCwCS10OS80Aq7AAlpoAS43BKiyHVcgAq7gAViEBViEGq7gcVjEDrNICWMUEWMUYrNJyWKUMsMoLYJUSYJVisMrLYZUzwKosgFVOgFWOwaosh1XJAGt7AaxKAqxKDNb2cljbGWBVF8DaToC1Hc9bKXBVsyTSxPTuA6smAKvGgaVwLyVTik/M8UFOzScl1XwcWwofU7Kke2WW7xsH9aMA2/mP/5Wm//j69bdhDnpIVg8SX10toUblLVFjIRHbX359ERtd46TD9rZoOzHzT1+8mv71p+nffh+CdkDWhxdQVWOo1ARzZkn8yiWZ/1fnf/5PCNM+QthGGMa9LD5YhQRYWRK/kpj5p39/FYXVtIdZUWXJ+0pi4p/+8Hz644sQqkNooTik+OSrmAApS85XEpP++csX0++/lM7/9N30xx9CyPrdhnTAHz/EAcanYaUEgFmyv5KY/n2ASgxbfG6oxGdh5QRUWXK/mpj7fVRqDFV8aqjEJ2EJqNQsOUJNzPs+qkIMVXxmqMTnYEmoMk3wE2f45//+/vw334YwNYCDDWTHUcUTV9L0Ps38nq3o+MqNFrBLF47ahseWpxSyhiwHYGNgwj2kTSz6bACTtSLEZBE4doHFVrpqXvlEnq8FTXCGJrjhSxqmgc9ys/YvNhh0NURal6kbasmwTwx7hIj+WN+R+cOzlq1D18D+U0meQ0Nl864iDbLHHhCDPhjf+4VMx1uuyfIv+YrfL/erYRdoJ2SAx7CB7JExlkYmGHskfNmHuJkEfd54773/A1BLAwQUAAAACAAmdZVdSq7/LqsIAADYMQAAFQAAAENvbnRlbnRzL3NlY3Rpb24wLnhtbOVbX08b2RV/309x5T4EJLBnbEMAxURgICAR2woQ1L6g8fjaM7vzrzPjOFR9IKq7RUuqJVvoml2zYiWyaSJUsYvZEImqUj5KHz3j79Bz7x2PjeNthiqeotRC8tyZe+4953fPOb9zxuLO3ceqgh5h05J1LXWLj3K3ENZEvSBrpdSttdWF0Ylbd6c/uSNZUxYWEUzWrClJSEUk2zamYrFKpRKVBBBQo6Ie/cyMSRVDVWJxjudjgmFE2hJGIAlDMIWSKRhSR47nAkiO95G0Au0IRtlguS8lBpISdRP7IlIgEQkLhY5IMOUk2bJ1c9MXUwNJqYJlY3PUEEodHY3iL4taooRVwdvRKLZlCh0ojLKpRHWzFCuIMaxgFWu2FeOjfKw9V+9ZXy4YRSoQ57jbMXjamanDtygJph3oWDvTfVMqRlmTbXIv0AqLFWMN5qdhfnsJbJTz/1Fdqz1T1LWiXEpFyqY2pQuWbE1pgoqtKVsEk7FW0MUyAWOqe/YUxFBk+hOE7kjGlIHkQiqS4OM8P8lxkxMRRBw1Zy7NPcAAGRdBlr2p4M6QnNqsiYXP6EjUlbKqdcYqNku4QC7JBmwLs6whgkbXouwhewwOnjOpFhFk48f2nGwyl09FFrMPln6TzazOLIMahiDiNN0OfJPnE0mYLuRXbB0id4LjOH/4UFBSkWT3HYIvrLaeW8ssrUaQXrYVWcMrkmC0DeOJ6qrefYtj6jzEpi2LgrIuF2xpEWKE2UldOAdYpDW72yJmU8mUC4jscc+UmQABwB9UdK1U0j+VF3RTFah47Kq8ZYNDZcoqRXuFDKws4DGbXV1kJ8COQhaZmnmFfuPflgUG3DsLPpItOS8rsr2JJLmAF2TTsokx2KSS/r0FXbd77933baX387pJxVYWs+sbM8twNEVZUbrHviSRASuuLjevGvbmMmDDvEvSK2QA0/Js4x7NFf8hPRxkYgrO6qaBPQ8sa/bsJr0uQDqCKPNW9jDsvywBEdxOEbSCJQpkrfWlufnlX8PhkINORcYmx+IQDRKWSxIc0USSnxiPoFLZBizY5svzC6sb2QzIdJZmi6uCWZI1JHkAJ+NjcUDJg5aN2EJUUQUXyQZjHHi06e1GB9S1x8bHJwjotq2rnnC3KTHflqv2kd0ysGH3ffZEKNs6wMJ8D9nUlLmleyQwyhY20zRvgXOZuCg/bo+sctEfDZOhYYmmbPT6LttBg33JmYJlWolgOQrhxTZayS4vzfkYc1E+jlSVphEdVv4VRz/9V1yBBACcj/LYrmCsEeMgEcQnEoAOVpgXEbhuR5CQ1x9hNgYk+yxHvYIsxrRKQ45Zyqxl11YiSMMV6rL8u2KGAimIpFNEr1KR+Zn04kY6u7x2P0OU0LBgS6uQM3r9LfYLB0IWhSR9Y86JT45PxhPJ5MBOi/sfnlVmbiO7sDGXTa/dn8+svve8+pxLO2/M0gy4AFnP04nl5bx/u0MqhEFmvYSZm8nNP4h4WWFJsyAhUkRYYui+AUvMAKW2RXpt04tFC9te3uCT/G0/b7ABzRvssp036Khf3ujYEsDO+Yfzmf8HO7Nzcx+NmfQRrbG6iy7RNnuAgKDulGEUhcz8+opnpCJsQtHEKI/Gf5qwLoXEgnpz5Xf+5T3BuBJNdPvObnQIBSFp2PpXhuS+HZv2JzLT2HxWrPIcx3+4MrWvHmOeHtPut7vuYQ05py/do3135xC1/rDbPD9Brf0D94tz98UWVc9+j7rxAavbhm26eXbEo+bZeevzc3e7BkrG0dvXyPmy2qrtX7EjkNqJsNQGRZ2fttFGnw91Ivew4fxQ7fs8kCHJsAwJpM3YgLUZ74IVnBQ5r162ntUR+j0AefzM3Tlpnl2CJ9TAewFV97BK8HW/ednab6Bef6dPqxfuNxcIHAq53207O8fRQGaOhwW6W/ubc3jpHl6g5usL57taa6+KEGmeLeiehU9VPs5NTIwKpihFS7ItlfNRWY9BK67q2iiUVlJ8VJRNUcGxQGbdvlG+9AH79ff40kHd+fIA8VHPh6hj1P7evDh1XjaQc9Jwv/4TuBF4zp6ztdd88/RuIP0nw0Lzir8n3Pql830dOc92IWN2WTTEjSBu2P16163W0VB8BP1r+yt+mExlttJQ2Avk/zwXnv8T1eAPuUdVEtutb6vvBHHz9An8wYwnYPEIcnZOSMy8qCLn5y3nZ4oKJAl3p97ar13HykEz8bXCgQ+NaPtRUZBPICtC491A2oRGngPFdNCkez1MQ+PGgWI6aCrsJZ94tLts8bjmKeWfv/zYqkGJUjt2nl+4r/7hHm4F4h9+0PzZSdIdjmnTCtAM1OpHkKMh5xIeusJRMCsxgpKUpk73mv/cQ85Z4zqZOXxqpXVlz0kA8XzVzT8vDmGu+9eGx0RQstXdNweszDx2Xv3xevQTD41kA2kTGhkOMqzjoZFoIG1CI8OBYnqjOtB4aGQ4UEyvRaL8IF8CoaHmWdX9/M/DgfQOmzYT0LMd7aKc88Veu7+HBOzs7RECgo4ekm/Qfi0eMl+itM+WIx16RCZKQQ8HDT8xhzVr7v42sM3b14Qr3zwnxNM62IcplFku69fhlPCIc+fYPXxK3q+QA+piSaa6VxWkc29/cg+2kAlfcHTNxhY4G21J61X3Tc15fvlfUWfiRlFnIjTqzBGP4obJa0WCLHgSSznkhtkzZgj3ee8YyKQbxaOJ0Hg0NzTmhWwIGN8oXk2Exqu5ofHwMA6tWQ2kTWjvXwdZuyRC49FA2oTGeIPENDloQuuqqwg9I+fkwj2qB1ItNHZrv2ZooCFID8B0/DAMel4uNDrF0zuvic9PrldGJG8UyyU/im4xeaNYLflRdIvJQbOYnx0gmJwfTujPrbmhxyNoc7h5uoX8fkYYQfmrzYwXi5Sl/Y4Mud+fNn9s0KujJ2798joxeaN+o0yGxnUD9Z/QODKINmOhNW8fHNMY+0eN6X8DUEsDBBQAAAAIACZ1lV3GERSYxQIAADwIAAATAAAAUHJldmlldy9QcnZUZXh0LnR4dNVV22rbQBB911fMow2Kr20JhZKH/ID/oDim1C51UlwXWuiDQtXUxClxUrmREyko4CR1MMWJ5UQGl4I/pY+7o3/o7Ep2fHsoTSF0EdiSZmfPnDNnhEc1tE3gnRY6daza4H+osV4b/HoDt3t4rims6ySBdXv+Vg8rJj1PwfAG+K7um/WprQq941cVeLpggVhou/xMX/heUYIDgV+0/D0L4D2FN/ew2mbdAR1hEhLai7YusuBhy6+7gDPY5Vvdw0MPCCngcYVXmzEFzW/cHqDtAbvx+LHpGzpAvlx+9fpxPJ59UUymEsvLS9lSLh97Xijn36zFChvx3EaxuLG+VMyW86mlXKGUe/ksTiAbFt9tQDIWgpMnmt+Z1+EtF3jbxYNPhI8gGVwzWH9nRZnCnkZrwE8s4Hs1onUiSSShQiKKBzXULYikVPhV2U9GRWiQXpZliFrEHV2Aji6o8Y/0OQ5YZ5MuitikQ1Tg1bao/1wHfq3xawmEOMaq5dfNUWJlkSp/su5lZ6hDKjbZGiHtO1KKL5e+SW1gNvmphxc/0NZWlAm6RwwT49TbDnFHXAhJpuSiqLQKD6RiHYP9NIB33RFj40jZoTPnkQb7k1Kc2xSLX91QFOpEC/uNoGGb/OLjf6vErAfn5gdEWFfHrc/RkWhpMo9TgwzfNkYOJmK4YQgtyLNEijROoBasjrVSb8WBEjwhM5GlRYbANVivEPHDG6FU/1Ro4DdoQHmS5IE1lq3aRHtHzAkBY0KjIDpsg9XM8AobGpTohwAyV6MqpB0tHfsmPx0sEC4joCaiYtSJ/QQxIEk8KM3cB3kWzEKR5mFY8d0zPfpHmf66P+7icaEHDVUPHWvsXRciVBDxTN613RnHurc9MTcTe+179hhh4Wdt+WXLRN6q8C7KOhqMuzyrwtp0i4elSFnG1gA86bBLV/5zNulzco8l/QZQSwMEFAAAAAgAJnWVXWgnn0ZzAgAAKQQAABQAAABNRVRBLUlORi9MSUNFTlNFLnR4dF1SzW7bMAy+6ymInFrA6IYedthNsZVGmG0ZstIsR8dWYg2OFVjKgr79SCdttwEBDJH8/sgU0kDuWjsGy1jqz2+TO/YRHtpHeP76/A3cKdi99SfGKjudXAjOj+AC9Hay+zc4Ts0YbZfAYbIW/AHavpmONoHooRnf4GyngAC/j40b3XiEBloUYTgZe6QJ/hCvzWRxuIMmBN+6Bvmg8+3lZMfYRNI7uMEGeIi9hUV9RyweZ5HONgNzI1DvvQVXF3t/iTDZECfXEkcCbmyHS0ce3tuDO7m7AsHn5IEh6SVgAvKZwMl37kBfO8c6X/aDC30CnSPq/SViMVBxXmFCOb74CYIdBoYMDn3PWT/dzTNk/UwLjfcVBapce3/6N4kL7HCZRpS0M6bzuLJZ8ZdtI1Vo/OCHwV8pWuvHzlGi8J0xg61m73/bOcvtsKOPaPVmgQ5w/rzqvRX6Zhhgb+8LQ11cb/NXnInkQ8TDu2aAs59mvf9jPqH+WkCtVmbLtQBZQ6XVq8xEBgte43uRwFaatdoYwAnNS7MDtQJe7uCHLLMExM9Ki7oGpZksqlwKrMkyzTeZLF9gibhS4b9XFtIgqVFAgncqKWoiK4RO1/jkS5lLs0vYSpqSOFdKA4eKayPTTc41VBtdqVqgfIa0pSxXGlVEIUrzhKpYA/GKD6jXPM9JivENutfkD1JV7bR8WRtYqzwTWFwKdMaXubhJYag057JIIOMFfxEzSiGLZjR2cwfbtaAS6XH8pUaqkmKkqjQanwmm1OYDupW1SIBrWdNCVloVCaN1IkLNJIgrxY2FVg3/XARH6L2pxQchZILnyFUTmCK+Dz+xP1BLAQIUABQAAAAAACZ1lV2C8EFHEwAAABMAAAAIAAAAAAAAAAAAAACAAQAAAABtaW1ldHlwZVBLAQIUABQAAAAAACZ1lV3rvk+4JgEAACYBAAALAAAAAAAAAAAAAACAATkAAAB2ZXJzaW9uLnhtbFBLAQIUABQAAAAIACZ1lV1Fu01EwwAAAAsBAAAMAAAAAAAAAAAAAACAAYgBAABzZXR0aW5ncy54bWxQSwECFAAUAAAACAAmdZVdlxryBgcBAADhAQAAFgAAAAAAAAAAAAAAgAF1AgAATUVUQS1JTkYvY29udGFpbmVyLnhtbFBLAQIUABQAAAAIACZ1lV1/LKJJagAAAHYAAAAVAAAAAAAAAAAAAACAAbADAABNRVRBLUlORi9tYW5pZmVzdC54bWxQSwECFAAUAAAACAAmdZVdJ5bC3QkBAABjAwAAFgAAAAAAAAAAAAAAgAFNBAAATUVUQS1JTkYvY29udGFpbmVyLnJkZlBLAQIUABQAAAAIACZ1lV18rhXpcgIAAE8HAAAUAAAAAAAAAAAAAACAAYoFAABDb250ZW50cy9jb250ZW50LmhwZlBLAQIUABQAAAAIACZ1lV2/Cb6B5wwAAAzKAAATAAAAAAAAAAAAAACAAS4IAABDb250ZW50cy9oZWFkZXIueG1sUEsBAhQAFAAAAAgAJnWVXUqu/y6rCAAA2DEAABUAAAAAAAAAAAAAAIABRhUAAENvbnRlbnRzL3NlY3Rpb24wLnhtbFBLAQIUABQAAAAIACZ1lV3GERSYxQIAADwIAAATAAAAAAAAAAAAAACAASQeAABQcmV2aWV3L1BydlRleHQudHh0UEsBAhQAFAAAAAgAJnWVXWgnn0ZzAgAAKQQAABQAAAAAAAAAAAAAAIABGiEAAE1FVEEtSU5GL0xJQ0VOU0UudHh0UEsFBgAAAAALAAsAvQIAAL8jAAAAAA==</script>
+  <section aria-labelledby="lab-title">
+    <h2 id="lab-title">좌표평면에서 원 만들기</h2>
+    <p class="intro">파란 점 C와 주황 점 P를 움직여 보세요. 거리 CP는 언제 일정하고, 원의 방정식은 언제 달라질까요?</p>
+    <div class="lab">
+      <figure class="card plot">
+        <div class="legend"><span class="blue"><i></i>중심 C와 원</span><span class="orange"><i></i>점 P와 거리 CP</span></div>
+        <svg id="board" viewBox="0 0 560 520" role="img" aria-labelledby="board-title board-desc">
+          <title id="board-title">원의 방정식 좌표평면</title>
+          <desc id="board-desc">중심과 점 P는 아래 조작 버튼으로도 움직일 수 있습니다.</desc>
+          <defs><clipPath id="plot-clip"><rect x="40" y="20" width="480" height="480"/></clipPath></defs>
+          <g id="grid"></g>
+          <g clip-path="url(#plot-clip)">
+            <circle id="circle" fill="#c7dcff" fill-opacity=".46" stroke="#224eba" stroke-width="3"/>
+            <path id="legs" fill="none" stroke="#a3421e" stroke-width="2" stroke-dasharray="5 5"/>
+            <line id="distance" stroke="#a3421e" stroke-width="2.8"/>
+          </g>
+          <text id="center-label" class="point-label" fill="#224eba">C</text>
+          <text id="point-label" class="point-label" fill="#a3421e">P</text>
+          <g id="center-handle" class="drag"><circle r="19" fill="transparent"/><circle r="7" fill="#224eba" stroke="white" stroke-width="2" pointer-events="none"/></g>
+          <g id="point-handle" class="drag"><circle r="19" fill="transparent"/><circle r="7" fill="#a3421e" stroke="white" stroke-width="2" pointer-events="none"/></g>
+        </svg>
+        <figcaption>점 C와 P를 끌어 보세요. 점선은 두 점 사이의 가로·세로 차이를 나타냅니다.</figcaption>
+      </figure>
+      <div class="card panel">
+        <h3>중심과 반지름</h3>
+        <div class="control"><label for="a">중심의 x좌표 a <output id="a-value" for="a"></output></label><input id="a" type="range" min="-4" max="4" value="2"></div>
+        <div class="control"><label for="b">중심의 y좌표 b <output id="b-value" for="b"></output></label><input id="b" type="range" min="-4" max="4" value="-1"></div>
+        <div class="control"><label for="r">반지름 r <output id="r-value" for="r"></output></label><input id="r" type="range" min="1" max="5" value="3"></div>
+        <div class="group"><button id="origin" type="button">중심을 원점으로</button><button id="reset" type="button">처음으로</button></div>
+        <fieldset class="mode"><legend>점 P 움직이기</legend><div class="group">
+          <button type="button" id="on" aria-pressed="true">원 위를 따라가기</button>
+          <button type="button" id="free" aria-pressed="false">안쪽·바깥쪽 확인</button>
+        </div></fieldset>
+        <div class="point-controls">
+          <div class="control" id="angle-controls"><label for="angle">P의 방향 <output for="angle" id="angle-value"></output></label><input id="angle" type="range" min="0" max="360" value="0"></div>
+          <div id="free-controls" hidden>
+            <div class="control"><label for="px">P의 x좌표 <output for="px" id="px-value"></output></label><input id="px" type="range" min="-9" max="9" step=".5" value="5"></div>
+            <div class="control"><label for="py">P의 y좌표 <output for="py" id="py-value"></output></label><input id="py" type="range" min="-9" max="9" step=".5" value="-1"></div>
+          </div>
+        </div>
+        <p class="formula"><span>원의 방정식</span><strong id="equation"></strong></p>
+        <dl class="numbers"><div><dt>중심 C</dt><dd id="center-value"></dd></div><div><dt>점 P</dt><dd id="point-value"></dd></div><div><dt>거리의 제곱 CP²</dt><dd id="distance-value"></dd></div><div><dt>반지름의 제곱 r²</dt><dd id="radius-value"></dd></div></dl>
+        <p class="status" id="position" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="below" aria-labelledby="task-title">
+    <h2 id="task-title">짝과 함께 탐구하기</h2>
+    <div class="steps">
+      <article class="card"><h3>중심을 옮겨 보기</h3><p>반지름을 3으로 두고 중심을 (0, 0)에서 (2, −1)로 옮겨 보세요. 식에서 2와 −1은 각각 어떤 부호로 나타나나요?</p></article>
+      <article class="card"><h3>반지름 바꿔 보기</h3><p>중심을 그대로 두고 반지름을 2, 3, 4로 바꿔 보세요. 등호 오른쪽에 어떤 수가 나오는지 예측하고 확인해 보세요.</p></article>
+      <article class="card"><h3>점의 위치 판별하기</h3><p>‘안쪽·바깥쪽 확인’에서 점 P를 옮겨 보세요. 원의 안쪽, 원 위, 바깥쪽에서 CP²와 r²는 어떤 관계인가요?</p></article>
+    </div>
+  </section>
+  <section class="below summary" aria-label="개념 정리와 확인 문제">
+    <div class="card note"><h2>거리로 식 만들기</h2>
+      <p>중심 C(a, b)에서 점 P(x, y)까지의 거리의 제곱은 피타고라스 정리에 따라 (x − a)² + (y − b)²입니다.</p>
+      <p class="math"><strong>(x − a)² + (y − b)² = r²</strong></p>
+      <p>이 식을 만족하는 점의 모임이 중심 (a, b), 반지름 r인 원입니다.</p>
+    </div>
+    <div class="card quiz"><h2>이해 확인</h2>
+      <fieldset><legend>중심이 (−2, 1), 반지름이 3인 원의 식은?</legend>
+        <div class="group"><button type="button" data-answer="sign" aria-pressed="false">(x − 2)² + (y + 1)² = 9</button><button type="button" data-answer="correct" aria-pressed="false">(x + 2)² + (y − 1)² = 9</button><button type="button" data-answer="radius" aria-pressed="false">(x + 2)² + (y − 1)² = 3</button></div>
+      </fieldset>
+      <p class="feedback" id="feedback" aria-live="polite">답을 눌러 풀이를 확인하세요.</p>
+    </div>
+  </section>
+  <details><summary>수업 진행 안내</summary><p>도입 5분에는 점 P가 움직일 때 일정한 값을 예측하게 합니다. 짝 탐구 10분에는 중심과 반지름을 하나씩 바꾸며 관찰을 기록하게 합니다. 정리 5분에는 거리 공식으로 표준형을 설명하고 확인 문제를 풀어 봅니다.</p></details>
+</main>
+<footer><div class="wrap">공통수학2 · 원의 방정식을 구하고 그래프를 그리기</div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const board = $('board');
+  const min = -10, max = 10, unit = 24, xOrigin = 280, yOrigin = 260;
+  const xPixel = x => xOrigin + x * unit;
+  const yPixel = y => yOrigin - y * unit;
+  const compact = n => String(Math.round(n * 100) / 100).replace('-', '−');
+  const attrs = (element, values) => {
+    for (const [key, value] of Object.entries(values)) element.setAttribute(key, value);
+  };
+  const pair = (x, y) => `(${compact(x)}, ${compact(y)})`;
+  const squaredTerm = (variable, coordinate) => coordinate === 0
+    ? `${variable}²`
+    : `(${variable} ${coordinate < 0 ? '+' : '−'} ${Math.abs(coordinate)})²`;
+  const get = id => Number($(id).value);
+  const set = (id, value) => { $(id).value = value; };
+  let free = false;
+  let pointer = null;
+
+  const grid = [];
+  for (let t = min; t <= max; t += 1) {
+    if (t === 0) continue;
+    grid.push(`<path class="grid" fill="none" d="M${xPixel(t)} 20 V500 M40 ${yPixel(t)} H520"/>`);
+    if (t % 2 === 0 && t > min && t < max) {
+      grid.push(`<text class="tick" x="${xPixel(t)}" y="278" text-anchor="middle">${compact(t)}</text><text class="tick" x="270" y="${yPixel(t) + 4}" text-anchor="end">${compact(t)}</text>`);
+    }
+  }
+  grid.push('<path class="axis" fill="none" d="M40 260 H530 M280 500 V12"/><text class="tick" x="536" y="264">x</text><text class="tick" x="289" y="17">y</text><text class="tick" x="267" y="278">0</text>');
+  $('grid').innerHTML = grid.join('');
+
+  function point() {
+    if (free) return [get('px'), get('py')];
+    const angle = get('angle') * Math.PI / 180;
+    return [get('a') + get('r') * Math.cos(angle), get('b') + get('r') * Math.sin(angle)];
+  }
+
+  function render() {
+    const a = get('a'), b = get('b'), r = get('r');
+    const [x, y] = point();
+    const cx = xPixel(a), cy = yPixel(b), px = xPixel(x), py = yPixel(y);
+    const rSquared = r ** 2;
+    const distanceSquared = free ? (x - a) ** 2 + (y - b) ** 2 : rSquared;
+    const close = distanceSquared === rSquared;
+    const inside = distanceSquared < rSquared;
+    attrs($('circle'), {cx, cy, r: r * unit});
+    attrs($('distance'), {x1: cx, y1: cy, x2: px, y2: py});
+    $('legs').setAttribute('d', `M${cx} ${cy} H${px} V${py}`);
+    $('center-handle').setAttribute('transform', `translate(${cx} ${cy})`);
+    $('point-handle').setAttribute('transform', `translate(${px} ${py})`);
+    attrs($('center-label'), {x: cx - 11, y: cy - 11, 'text-anchor': 'end'});
+    attrs($('point-label'), {x: px + 11, y: py - 11});
+    for (const id of ['a', 'b', 'r', 'px', 'py', 'angle']) {
+      $(id + '-value').value = compact(get(id)) + (id === 'angle' ? '°' : '');
+    }
+    $('equation').textContent = `${squaredTerm('x', a)} + ${squaredTerm('y', b)} = ${rSquared}`;
+    $('center-value').textContent = pair(a, b);
+    $('point-value').textContent = pair(x, y);
+    $('distance-value').textContent = compact(distanceSquared);
+    $('radius-value').textContent = compact(rSquared);
+    $('position').dataset.position = close ? 'on' : inside ? 'inside' : 'outside';
+    $('position').textContent = close ? 'CP² = r² · P는 원 위에 있어요.'
+      : inside ? 'CP² < r² · P는 원 안쪽에 있어요.' : 'CP² > r² · P는 원 바깥쪽에 있어요.';
+    $('board-desc').textContent = `중심 C${pair(a,b)}, 반지름 ${r}, 점 P${pair(x,y)}. ${$('position').textContent}`;
+  }
+
+  function setMode(nextFree) {
+    if (nextFree && !free) {
+      const [x, y] = point();
+      set('px', Math.round(x * 2) / 2);
+      set('py', Math.round(y * 2) / 2);
+    }
+    if (!nextFree && free) {
+      const degrees = Math.atan2(get('py') - get('b'), get('px') - get('a')) * 180 / Math.PI;
+      set('angle', Math.round((degrees + 360) % 360));
+    }
+    free = nextFree;
+    $('on').setAttribute('aria-pressed', !free);
+    $('free').setAttribute('aria-pressed', free);
+    $('angle-controls').hidden = free;
+    $('free-controls').hidden = !free;
+    render();
+  }
+
+  for (const id of ['a', 'b', 'r', 'px', 'py', 'angle']) $(id).addEventListener('input', render);
+  $('on').addEventListener('click', () => setMode(false));
+  $('free').addEventListener('click', () => setMode(true));
+  $('origin').addEventListener('click', () => { set('a', 0); set('b', 0); render(); });
+  $('reset').addEventListener('click', () => {
+    for (const [id, value] of Object.entries({a: 2, b: -1, r: 3, angle: 0, px: 5, py: -1})) set(id, value);
+    free = false;
+    setMode(false);
+  });
+
+  for (const id of ['center-handle', 'point-handle']) {
+    $(id).addEventListener('pointerdown', event => {
+      if (event.button !== 0 || pointer) return;
+      pointer = {id: event.pointerId, center: id === 'center-handle'};
+      board.setPointerCapture(event.pointerId);
+    });
+  }
+  board.addEventListener('pointermove', event => {
+    if (pointer?.id !== event.pointerId) return;
+    const matrix = board.getScreenCTM();
+    if (!matrix) return;
+    const coordinates = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const x = (coordinates.x - xOrigin) / unit, y = (yOrigin - coordinates.y) / unit;
+    if (pointer.center) {
+      set('a', Math.round(x));
+      set('b', Math.round(y));
+    } else if (free) {
+      set('px', Math.round(x * 2) / 2);
+      set('py', Math.round(y * 2) / 2);
+    } else {
+      const radians = Math.atan2(y - get('b'), x - get('a'));
+      set('angle', Math.round((radians * 180 / Math.PI + 360) % 360));
+    }
+    render();
+  });
+  board.addEventListener('lostpointercapture', event => {
+    if (pointer?.id === event.pointerId) pointer = null;
+  });
+
+  const answers = document.querySelectorAll('[data-answer]');
+  const explanations = {
+    sign: '중심의 좌표를 x와 y에서 각각 빼요. x − (−2)는 x + 2가 됩니다.',
+    correct: '맞아요! x − (−2)는 x + 2, y − 1은 그대로이고, 반지름의 제곱은 3² = 9예요.',
+    radius: '괄호 안은 맞아요. 등호 오른쪽에는 반지름 3을 제곱한 9가 들어갑니다.'
+  };
+  for (const button of answers) {
+    button.addEventListener('click', () => {
+      for (const answer of answers) answer.setAttribute('aria-pressed', answer === button);
+      $('feedback').dataset.correct = button.dataset.answer === 'correct';
+      $('feedback').textContent = explanations[button.dataset.answer];
+    });
+  }
+  render();
+})();
+</script>
+<script>
+(() => {
+  document.getElementById('save-worksheet').addEventListener('click', () => {
+    const encoded = document.getElementById('worksheet-bytes').textContent.trim();
+    const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/hwp+zip' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '원의 방정식 탐구 학습지.hwpx';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,25 @@ main{padding-block:1.5rem 2.8rem}h2,h3{margin:0;line-height:1.25;letter-spacing:
 .panel{padding:1rem}.control{margin:.65rem 0}.control label{display:flex;justify-content:space-between;gap:1rem;font-weight:700}output,.numbers dd{font-variant-numeric:tabular-nums}input[type=range]{display:block;width:100%;margin:.35rem 0;accent-color:var(--blue)}.group{display:flex;flex-wrap:wrap;gap:.4rem}.group button{background:white;color:var(--ink);border:1px solid var(--line);border-radius:.55rem;padding:.43rem .7rem}.group button:hover{background:#edf4ff}.group button[aria-pressed="true"]{background:var(--blue);color:white;border-color:var(--blue)}.group button[aria-pressed="true"]:hover{background:var(--blue-dark)}.mode{border:0;padding:0;margin:1rem 0 .5rem}.mode legend{font-weight:700;margin-bottom:.4rem}.point-controls{min-height:4.15rem}.formula{background:#eaf1ff;border-left:4px solid var(--blue);border-radius:.55rem;padding:.65rem .75rem;margin:.8rem 0 .65rem;color:#163578}.formula span{display:block;font-size:.86rem;font-weight:700}.formula strong{display:block;font-size:clamp(1.19rem,3vw,1.55rem);line-height:1.4;overflow-wrap:anywhere}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:0}.numbers div{background:#f1f5fc;border-radius:.45rem;padding:.4rem .6rem}.numbers dt{font-size:.86rem;color:var(--muted)}.numbers dd{font-weight:700;margin:0}.status{margin:.6rem 0 0;color:var(--muted);font-size:.93rem;min-height:1.5em}.status[data-position=on]{color:var(--green)}
 .below{margin-top:1.7rem}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.8rem}.steps article,.note,.quiz{padding:1rem}.steps p,.note p{margin:.45rem 0 0;color:var(--muted)}.summary{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:.85rem}.note{background:#e8f0ff}.note strong{color:#173d96}.note .math{font-size:1.16rem;margin:.7rem 0}.quiz fieldset{border:0;padding:0;margin:.8rem 0 0;min-width:0}.quiz legend{margin-bottom:.45rem;font-weight:700}.feedback{margin:.5rem 0 0;min-height:1.6em;color:var(--muted)}.feedback[data-correct=true]{color:var(--green);font-weight:700}.feedback[data-correct=false]{color:var(--orange)}details{margin-top:1.25rem;color:var(--muted)}summary{cursor:pointer;color:var(--blue-dark);font-weight:700}details p{margin:.4rem 0 0}footer{border-top:1px solid var(--line);padding:1rem 0 1.6rem;color:var(--muted);font-size:.92rem}
 @media(max-width:790px){.lab,.summary{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:.55rem}.wrap{width:min(100% - 1.3rem,72rem)}}
+
+.version-links{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.version-links a{display:inline-block;border:1px solid #aec0e2;border-radius:.55rem;padding:.38rem .72rem;color:#173a94;background:white;font-weight:700;text-decoration:none}
+.version-links a:hover{background:#e8f0ff}
+.version-links a[aria-current=page]{background:#e1eaff;border-color:#224eba}
+.version-links a:focus-visible,.export-button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ba481d;outline-offset:3px}
+.exports{margin:1rem 0;padding:clamp(1rem,3vw,1.5rem);border-top:4px solid #224eba}
+.exports p{margin:.45rem 0 .85rem;color:#465a72}
+.export-button{display:inline-block;background:#224eba;color:#fff;border:1px solid #224eba;border-radius:.55rem;padding:.58rem .85rem;font-weight:700}
+.export-button:hover{background:#173a94}
+.export-button:disabled{opacity:.7;cursor:progress}
+.student{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0 0 1rem}
+.exports label{display:block;font-weight:700}
+.exports label span{font-size:.88rem;color:#465a72;font-weight:400}
+.exports textarea,.exports input{font:inherit;display:block;width:100%;margin:.25rem 0 .85rem;padding:.55rem .65rem;border:1px solid #aebed4;border-radius:.5rem;color:#17263c;background:#fbfdff}
+.exports textarea{resize:vertical;min-height:5.2rem}
+.exports .export-status{min-height:1.5em;margin:.35rem 0;color:#173a94}
+.exports .export-note{font-size:.91rem;margin:.25rem 0 0}
+@media(max-width:420px){.student{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -22,6 +41,7 @@ main{padding-block:1.5rem 2.8rem}h2,h3{margin:0;line-height:1.25;letter-spacing:
   <p>중심과 반지름을 바꾸면, 원을 나타내는 식은 어떻게 달라질까요?</p>
 </div></header>
 <main class="wrap">
+<nav class="version-links" aria-label="수업 자료 버전"><a href="circle-worksheet.html">인쇄용 HWPX 학습지</a> <a href="circle-report.html">작성용 PDF 보고서</a></nav>
   <section aria-labelledby="lab-title">
     <h2 id="lab-title">좌표평면에서 원 만들기</h2>
     <p class="intro">파란 점 C와 주황 점 P를 움직여 보세요. 거리 CP는 언제 일정하고, 원의 방정식은 언제 달라질까요?</p>
